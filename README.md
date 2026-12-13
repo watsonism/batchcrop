@@ -2,6 +2,8 @@
 
 A minimal, keyboard-driven desktop app for manually cropping screenshots in bulk. Each crop overwrites the original file in place so you don't accumulate exports.
 
+<img src="assets/screenshot.png" alt="BatchCrop gallery view" width="800">
+
 ## Controls
 
 - `Open Folder` — pick a directory of images
