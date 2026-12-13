@@ -48,7 +48,7 @@ pyinstaller --onefile --windowed --name BatchCrop batchcrop.py
 
 ## Credits
 
-App icon made with the [Placeholder Generator](https://comigo.itch.io/placeholder-gen) by Cosmo Myzrail Gorynych (CoMiGo Games).
+The app icon (`assets/icon.png`) and the social preview image (`assets/social-preview.png`) were made with the [Placeholder Generator](https://comigo.itch.io/placeholder-gen) by Cosmo Myzrail Gorynych (CoMiGo Games). The social preview is that icon centered on a matching background.
 
 ## Project
 
