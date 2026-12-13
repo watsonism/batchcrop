@@ -46,6 +46,10 @@ pip install pyinstaller
 pyinstaller --onefile --windowed --name BatchCrop batchcrop.py
 ```
 
+## Credits
+
+App icon made with the [Placeholder Generator](https://comigo.itch.io/placeholder-gen) by Cosmo Myzrail Gorynych (CoMiGo Games).
+
 ## Project
 
 MIT.

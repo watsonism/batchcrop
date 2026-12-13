@@ -32,7 +32,9 @@ jobs:
         run: >
           python -m PyInstaller --windowed --name BatchCrop
           --hidden-import=PIL --hidden-import=PIL._tkinter_finder --collect-all=PIL
-          ${{ runner.os != 'macOS' && '--onefile' || '' }} batchcrop.py
+          ${{ runner.os != 'macOS' && '--onefile' || '' }}
+          --icon=${{ runner.os == 'Windows' && 'assets/icon.ico' || runner.os == 'macOS' && 'assets/icon.icns' || 'assets/icon.png' }}
+          batchcrop.py
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: bash
@@ -45,7 +47,9 @@ jobs:
         run: |
           mkdir -p AppDir/usr/bin
           cp dist/BatchCrop AppDir/usr/bin/BatchCrop
-          python -c "from PIL import Image, ImageDraw; im=Image.new('RGBA',(256,256),(30,30,30,255)); d=ImageDraw.Draw(im); d.rectangle((64,64,192,192),outline=(255,255,255,255),width=10); im.save('AppDir/batchcrop.png')"
+          cp assets/icon.png AppDir/batchcrop.png
+          mkdir -p AppDir/usr/share/icons/hicolor/512x512/apps
+          cp assets/icon.png AppDir/usr/share/icons/hicolor/512x512/apps/batchcrop.png
           printf '[Desktop Entry]\nType=Application\nName=BatchCrop\nComment=Keyboard-driven bulk image cropper\nExec=BatchCrop\nIcon=batchcrop\nCategories=Graphics;\nTerminal=false\n' > AppDir/batchcrop.desktop
           printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/bin/BatchCrop" "$@"\n' > AppDir/AppRun
           chmod +x AppDir/AppRun
