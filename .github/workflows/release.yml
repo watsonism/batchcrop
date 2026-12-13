@@ -40,6 +40,23 @@ jobs:
       - name: Package (Linux)
         if: runner.os == 'Linux'
         run: tar -czf "${{ matrix.asset }}" -C dist BatchCrop
+      - name: Package (Linux AppImage)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p AppDir/usr/bin
+          cp dist/BatchCrop AppDir/usr/bin/BatchCrop
+          python -c "from PIL import Image, ImageDraw; im=Image.new('RGBA',(256,256),(30,30,30,255)); d=ImageDraw.Draw(im); d.rectangle((64,64,192,192),outline=(255,255,255,255),width=10); im.save('AppDir/batchcrop.png')"
+          printf '[Desktop Entry]\nType=Application\nName=BatchCrop\nComment=Keyboard-driven bulk image cropper\nExec=BatchCrop\nIcon=batchcrop\nCategories=Graphics;\nTerminal=false\n' > AppDir/batchcrop.desktop
+          printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/bin/BatchCrop" "$@"\n' > AppDir/AppRun
+          chmod +x AppDir/AppRun
+          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir BatchCrop-linux-x86_64.AppImage
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: BatchCrop-linux-x86_64.AppImage
+          path: BatchCrop-linux-x86_64.AppImage
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: ditto -c -k --keepParent dist/BatchCrop.app "${{ matrix.asset }}"
@@ -64,4 +81,4 @@ jobs:
           gh release create "${{ github.ref_name }}" assets/*
           --repo "${{ github.repository }}"
           --title "BatchCrop ${{ github.ref_name }}"
-          --notes "Standalone builds. Windows: run the .exe. Linux: extract the .tar.gz and run BatchCrop. macOS: unzip; the app is unsigned, so right-click > Open the first time."
+          --notes "Standalone builds. Windows: run the .exe. Linux: run the .AppImage (chmod +x first) or extract the .tar.gz. macOS: unzip; the app is unsigned, so right-click > Open the first time."
